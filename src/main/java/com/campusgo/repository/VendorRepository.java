@@ -1,8 +1,9 @@
 package com.campusgo.repository;
 
-import com.campusgo.entity.Vendor;
 import com.campusgo.entity.User;
+import com.campusgo.entity.Vendor;
 import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.List;
 import java.util.Optional;
 

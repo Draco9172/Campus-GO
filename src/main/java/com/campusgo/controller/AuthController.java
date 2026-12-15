@@ -1,10 +1,12 @@
 package com.campusgo.controller;
 
 import com.campusgo.dto.*;
+import com.campusgo.dto.StudentProfileResponse;
 import com.campusgo.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -57,4 +59,25 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiResponse(false, ex.getMessage()));
     }
+
+    @PostMapping("/verify-otp")
+    public ResponseEntity<ApiResponse> verifyOtp(
+            @Valid @RequestBody VerifyOtpRequest req) {
+
+        ApiResponse response = authService.verifyOtp(req);
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping("/profile")
+    public ResponseEntity<StudentProfileResponse> getStudentProfile(
+            Authentication authentication) {
+
+        StudentProfileResponse profile =
+                authService.getStudentProfile(authentication.getName());
+
+        return ResponseEntity.ok(profile);
+    }
+
+
 }

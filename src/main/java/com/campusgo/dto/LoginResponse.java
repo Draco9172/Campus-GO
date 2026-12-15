@@ -1,13 +1,20 @@
 package com.campusgo.dto;
 
 public class LoginResponse {
+
     private String token;
     private Long userId;
     private String name;
     private String email;
     private String role;
 
-    public LoginResponse(String token, Long userId, String name, String email, String role) {
+    public LoginResponse(
+            String token,
+            Long userId,
+            String name,
+            String email,
+            String role) {
+
         this.token = token;
         this.userId = userId;
         this.name = name;

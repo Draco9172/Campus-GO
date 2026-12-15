@@ -1,3 +1,4 @@
+
 package com.campusgo.entity;
 
 import jakarta.persistence.*;
@@ -7,7 +8,7 @@ import jakarta.persistence.*;
 public class Student {
 
     @Id
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String usn;
 
     @OneToOne(fetch = FetchType.LAZY)
