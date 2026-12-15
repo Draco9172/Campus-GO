@@ -2,21 +2,31 @@ package com.campusgo.repository;
 
 import com.campusgo.entity.Order;
 import com.campusgo.entity.OrderStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
+    @Query("select o from Order o where o.vendor.user.email = :email order by o.placedAt asc")
+    List<Order> findVendorQueue(@Param("email") String email);
 
-    // Vendor order queue sorted by oldest first
-    List<Order> findByVendorIdAndStatusOrderByPlacedAtAsc(Long vendorId, OrderStatus status);
+    @Query("select o from Order o where o.student.email = :email order by o.placedAt desc")
+    List<Order> findStudentHistory(@Param("email") String email);
 
-    // Student order history sorted by newest first
-    List<Order> findByStudentIdOrderByPlacedAtDesc(Long studentId);
-
-    // For enforcing unpaid order cap (max 2-3 active orders)
     long countByStudentIdAndStatusIn(Long studentId, List<OrderStatus> statuses);
 
-    // For the auto-cancel scheduler (find ACCEPTED orders older than 5 mins)
-    List<Order> findByStatusAndAcceptedAtBefore(OrderStatus status, OffsetDateTime threshold);
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("update Order o set o.status = :cancelled, o.cancelledAt = :now where o.status = :accepted and o.acceptedAt < :threshold")
+    int cancelExpiredAccepted(@Param("accepted") OrderStatus accepted, @Param("cancelled") OrderStatus cancelled,
+                              @Param("threshold") OffsetDateTime threshold, @Param("now") OffsetDateTime now);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select o from Order o where o.id = :id")
+    Optional<Order> findByIdForUpdate(@Param("id") Long id);
 }

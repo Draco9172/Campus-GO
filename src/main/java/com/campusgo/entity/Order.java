@@ -58,6 +58,13 @@ public class Order {
     public Order() {
     }
 
+    @PrePersist
+    void initializePlacedAt() {
+        if (placedAt == null) {
+            placedAt = OffsetDateTime.now();
+        }
+    }
+
     public void addItem(OrderItem item) {
         items.add(item);
         item.setOrder(this);
