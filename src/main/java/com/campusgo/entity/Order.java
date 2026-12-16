@@ -43,6 +43,12 @@ public class Order {
     @Column(name = "paid_at")
     private OffsetDateTime paidAt;
 
+    @Column(name = "razorpay_order_id", unique = true)
+    private String razorpayOrderId;
+
+    @Column(name = "razorpay_payment_id", unique = true)
+    private String razorpayPaymentId;
+
     @Column(name = "ready_at")
     private OffsetDateTime readyAt;
 
@@ -56,6 +62,13 @@ public class Order {
     private List<OrderItem> items = new ArrayList<>();
 
     public Order() {
+    }
+
+    @PrePersist
+    void initializePlacedAt() {
+        if (placedAt == null) {
+            placedAt = OffsetDateTime.now();
+        }
     }
 
     public void addItem(OrderItem item) {
@@ -134,6 +147,22 @@ public class Order {
 
     public OffsetDateTime getPaidAt() {
         return paidAt;
+    }
+
+    public String getRazorpayOrderId() {
+        return razorpayOrderId;
+    }
+
+    public void setRazorpayOrderId(String razorpayOrderId) {
+        this.razorpayOrderId = razorpayOrderId;
+    }
+
+    public String getRazorpayPaymentId() {
+        return razorpayPaymentId;
+    }
+
+    public void setRazorpayPaymentId(String razorpayPaymentId) {
+        this.razorpayPaymentId = razorpayPaymentId;
     }
 
     public void setPaidAt(OffsetDateTime paidAt) {

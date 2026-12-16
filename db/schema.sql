@@ -472,6 +472,31 @@ ALTER TABLE ONLY public.vendors
 
 
 --
+-- Name: announcements; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.announcements (
+    id bigint NOT NULL,
+    teacher_id bigint NOT NULL,
+    title text NOT NULL,
+    body text NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+CREATE SEQUENCE public.announcements_id_seq
+    START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE CACHE 1;
+ALTER SEQUENCE public.announcements_id_seq OWNED BY public.announcements.id;
+ALTER TABLE ONLY public.announcements ALTER COLUMN id SET DEFAULT nextval('public.announcements_id_seq'::regclass);
+ALTER TABLE ONLY public.announcements ADD CONSTRAINT announcements_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY public.announcements ADD CONSTRAINT announcements_teacher_id_fkey FOREIGN KEY (teacher_id) REFERENCES public.users(id);
+CREATE INDEX idx_announcements_created_at ON public.announcements USING btree (created_at DESC);
+
+ALTER TABLE ONLY public.orders ADD COLUMN razorpay_order_id text;
+ALTER TABLE ONLY public.orders ADD COLUMN razorpay_payment_id text;
+CREATE UNIQUE INDEX idx_orders_razorpay_order_id ON public.orders USING btree (razorpay_order_id) WHERE (razorpay_order_id IS NOT NULL);
+CREATE UNIQUE INDEX idx_orders_razorpay_payment_id ON public.orders USING btree (razorpay_payment_id) WHERE (razorpay_payment_id IS NOT NULL);
+
+--
 -- PostgreSQL database dump complete
 --
 
@@ -485,4 +510,7 @@ ALTER TABLE ONLY public.vendors
 INSERT INTO public.schema_migrations (version) VALUES
     ('20261101213632'),
     ('20261121132000'),
-    ('20261122111257');
+    ('20261122111257'),
+    ('20261215120000'),
+    ('20261215123000'),
+    ('20261215130000');
