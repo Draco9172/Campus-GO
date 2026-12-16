@@ -19,6 +19,6 @@ target/
 # local credentials and testing artifacts
 .token
 *.token
-.jwtToken*
+.jwt*
 test.md
 docs/
