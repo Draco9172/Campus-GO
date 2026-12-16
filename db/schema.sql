@@ -1,7 +1,7 @@
 \restrict dbmate
 
--- Dumped from database version 18.3
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -511,6 +511,10 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20261101213632'),
     ('20261121132000'),
     ('20261122111257'),
+<<<<<<< HEAD
     ('20261215120000'),
     ('20261215123000'),
     ('20261215130000');
+=======
+    ('20261215120000');
+>>>>>>> b55458c (some changes for testing)
