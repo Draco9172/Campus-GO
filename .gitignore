@@ -16,7 +16,9 @@ target/
 .springBeans
 .sts4-cache
 
-# for testing
-.jwtToken
+# local credentials and testing artifacts
+.token
+*.token
+.jwtToken*
 test.md
 docs/
