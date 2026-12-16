@@ -23,11 +23,10 @@ public class RazorpayGateway {
     private final String keyId;
     private final String keySecret;
 
-    public RazorpayGateway(RestClient.Builder builder,
-                           @Value("${razorpay.key-id:}") String keyId,
+    public RazorpayGateway(@Value("${razorpay.key-id:}") String keyId,
                            @Value("${razorpay.key-secret:}") String keySecret,
                            @Value("${razorpay.base-url:https://api.razorpay.com/v1}") String baseUrl) {
-        this.client = builder.baseUrl(baseUrl).build();
+        this.client = RestClient.builder().baseUrl(baseUrl).build();
         this.keyId = keyId;
         this.keySecret = keySecret;
     }
